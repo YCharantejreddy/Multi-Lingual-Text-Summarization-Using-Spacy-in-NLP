@@ -18,7 +18,11 @@ flowchart LR
   D --> E[Render summary and ROUGE scores]
 ```
 
-The application targets 30% of the sentence count, rounded down. A ten-sentence passage gives a target of three sentences. Inputs with fewer than four sentences can produce an empty selection.
+The application targets 30% of the sentence count, rounded down. A ten-sentence passage gives a target of three sentences. For nonempty passages with eligible words, the minimum target is one sentence. The app selects the highest scoring sentences and restores their original order. Whitespace, punctuation and stop words alone produce a validation message.
+
+## Regression checks
+
+After installing the dependencies, run `python -m unittest -v test_summarizer`. The tests use a blank spaCy tokenizer and require no downloaded language model. They cover short inputs, validation, source order and word counts.
 
 ## Run locally
 
@@ -32,7 +36,7 @@ python -m spacy download en_core_web_sm
 python final.py
 ```
 
-On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`. Open the local URL printed by Flask. The entry point enables debug mode, so keep it local.
+On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`. Open the local URL printed by Flask. The development server runs with debugging off by default.
 
 For additional languages, run `python -m spacy download MODEL` with the corresponding model name.
 
